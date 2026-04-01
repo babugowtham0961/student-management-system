@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    transition: 0.3s;
+}
+
+.dark {
+    background: #121212;
+    color: white;
+}
+
+.container {
+    padding: 20px;
+    color: white;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Student Details */
+.details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Attendance */
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(#00ffcc 0% 75%, #ffffff33 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: auto;
+}
+
+.attendance-info {
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Syllabus */
+.progress-bar {
+    height: 10px;
+    background: #ffffff33;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.fill {
+    height: 100%;
+    background: #00ffcc;
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .details {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Welcome, Gowtham 👋</h1>
+        <button class="toggle" onclick="toggleMode()">🌙 Dark Mode</button>
+    </div>
+
+    <!-- Student Details with Profile -->
+    <div class="card details">
+        <div>
+            <h3>Student Details</h3>
+            <p>ID: STU1023</p>
+            <p>Class: 10-A</p>
+            <p>Email: gowtham@email.com</p>
+        </div>
+
+        <div class="profile">
+            <img src="https://i.pravatar.cc/100" alt="profile">
+        </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid">
+
+        <!-- Attendance -->
+        <div class="card">
+            <h3>Attendance</h3>
+            <div class="circle">75%</div>
+
+            <div class="attendance-info">
+                <p>✅ Present: 150 days</p>
+                <p>❌ Absent: 50 days</p>
+                <p>📅 Total Classes: 200</p>
+            </div>
+        </div>
+
+        <!-- Performance -->
+        <div class="card">
+            <h3>Performance Chart</h3>
+            <canvas id="myChart"></canvas>
+
+            <p>📘 Exams Completed: 5</p>
+            <p>📊 Total Marks: 500</p>
+            <p>🎯 Your Marks: 420</p>
+            <p>⭐ Status: Good</p>
+        </div>
+
+    </div>
+
+    <!-- Syllabus -->
+    <div class="card">
+        <h3>Syllabus Progress</h3>
+
+        <p>📚 Total Chapters: 20</p>
+        <p>✅ Completed: 15</p>
+        <p>⏳ Remaining: 5</p>
+
+        <div class="progress-bar">
+            <div class="fill" style="width:75%"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+
+/* Chart */
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Exam 1', 'Exam 2', 'Exam 3', 'Exam 4', 'Exam 5'],
+        datasets: [{
+            label: 'Marks',
+            data: [80, 85, 78, 90, 87],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

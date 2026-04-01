@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Role</title>
+<style>
+body {
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f5f5f5;
+}
+
+.container {
+    text-align: center;
+}
+
+.card {
+    padding: 20px;
+    margin: 15px;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Choose Your Role</h2>
+
+    <div class="card" onclick="goTo('student')">
+        👨‍🎓 Student
+    </div>
+
+    <div class="card" onclick="goTo('teacher')">
+        👩‍🏫 Teacher
+    </div>
+</div>
+
+<script>
+function goTo(role) {
+    if(role === 'student') {
+        window.location.href = "student login.html";
+    } else {
+        window.location.href = "teacher login.html";
+    }
+}
+</script>
+
+</body>
+</html>
