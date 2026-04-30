@@ -7,8 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-
-/* Background (dynamic) */
 body {
     margin: 0;
     font-family: Arial;
@@ -17,14 +15,12 @@ body {
     transition: background 1s ease-in-out;
 }
 
-/* Overlay */
 .overlay {
     background: rgba(0,0,0,0.6);
     min-height: 100vh;
     padding: 15px;
 }
 
-/* Container */
 .container {
     background: rgba(255,255,255,0.95);
     padding: 15px;
@@ -33,21 +29,18 @@ body {
     margin: auto;
 }
 
-/* Heading */
 h1 {
     text-align: center;
     font-size: 22px;
 }
 
-/* Dropdown */
-select {
+input {
     padding: 8px;
     width: 100%;
     margin-bottom: 10px;
     border-radius: 5px;
 }
 
-/* Table */
 .table-wrapper {
     overflow-x: auto;
 }
@@ -70,7 +63,6 @@ th, td {
     font-size: 14px;
 }
 
-/* Buttons */
 .status-btn {
     padding: 5px 8px;
     border: none;
@@ -93,26 +85,18 @@ th, td {
 .active {
     box-shadow: 0 0 5px black;
 }
-
-/* Mobile */
-@media (max-width: 600px) {
-    h1 { font-size: 18px; }
-    th, td { font-size: 12px; padding: 6px; }
-    .status-btn { font-size: 10px; padding: 4px; }
-}
-
 </style>
-
 </head>
+
 <body>
 
 <div class="overlay">
     <div class="container">
         <h1>Daily Attendance</h1>
 
-        <select id="classFilter" onchange="filterClass()">
-            <option value="all">All Classes</option>
-        </select>
+        <!-- 🔥 Enter class number manually -->
+        <input type="number" id="classInput" placeholder="Enter Class Number"
+               oninput="fetchClass()">
 
         <div class="table-wrapper">
             <table>
@@ -132,7 +116,7 @@ th, td {
 
 <script>
 
-// ✅ Background Images (auto change)
+// Background images
 const backgrounds = [
     "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
     "https://images.unsplash.com/photo-1497633762265-9d179a990aa6",
@@ -140,43 +124,44 @@ const backgrounds = [
     "https://images.unsplash.com/photo-1523050854058-8df90110c9f1"
 ];
 
-// Random background on load
 function setRandomBackground() {
     const bg = backgrounds[Math.floor(Math.random() * backgrounds.length)];
     document.body.style.backgroundImage = `url(${bg})`;
 }
 setRandomBackground();
 
-// Optional: change every 30 sec
-setInterval(setRandomBackground, 30000);
+// Student master list (dummy data now)
+const names = ["Arjun","Rahul","Sneha","Priya","Kiran","Anjali",
+               "Ravi","Meena","Vijay","Pooja","Suresh","Divya"];
 
-
-// Names
-const names = ["Arjun","Rahul","Sneha","Priya","Kiran","Anjali","Ravi","Meena","Vijay","Pooja","Suresh","Divya","Manoj","Kavya","Ajay"];
-
-// Data
 let students = [];
-let id = 0;
 
-// Generate students
-for (let cls = 1; cls <= 10; cls++) {
-    for (let i = 1; i <= 20; i++) {
-        students.push({
-            id: id++,
-            name: names[Math.floor(Math.random()*names.length)] + " " + i,
-            class: cls,
-            status: null
-        });
+// ❌ REMOVE all auto-generated classes
+// Now we add only dummy students (without classes)
+for (let i = 1; i <= 100; i++) {
+    students.push({
+        id: i,
+        name: names[Math.floor(Math.random()*names.length)] + " " + i,
+        class: Math.floor(Math.random()*10) + 1,  // Random class
+        status: null
+    });
+}
+
+// ⭐ Fetch students by class no
+function fetchClass() {
+    const classNo = document.getElementById("classInput").value;
+
+    if (classNo === "") {
+        renderTable([]);
+        return;
     }
+
+    const filtered = students.filter(s => s.class == classNo);
+
+    renderTable(filtered);
 }
 
-// Dropdown
-const dropdown = document.getElementById("classFilter");
-for (let i = 1; i <= 10; i++) {
-    dropdown.innerHTML += `<option value="${i}">Class ${i}</option>`;
-}
-
-// Status logic
+// Status update function
 function setStatus(studentId, status, row) {
     const buttons = row.querySelectorAll(".status-btn");
 
@@ -193,7 +178,7 @@ function setStatus(studentId, status, row) {
     student.status = status;
 }
 
-// Render
+// Render table
 function renderTable(data) {
     const table = document.getElementById("studentTable");
     table.innerHTML = "";
@@ -204,7 +189,7 @@ function renderTable(data) {
         row.innerHTML = `
             <td>${index+1}</td>
             <td>${student.name}</td>
-            <td>Class ${student.class}</td>
+            <td>${student.class}</td>
             <td>
                 <button class="status-btn present">P</button>
                 <button class="status-btn absent">A</button>
@@ -221,20 +206,6 @@ function renderTable(data) {
         table.appendChild(row);
     });
 }
-
-// Filter
-function filterClass() {
-    const val = dropdown.value;
-
-    if (val === "all") {
-        renderTable(students);
-    } else {
-        renderTable(students.filter(s => s.class == val));
-    }
-}
-
-// Load
-renderTable(students);
 
 </script>
 
